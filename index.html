@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet"herf="pro.css">
+
+<title>Attendance Management System</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+body{
+  margin:0;
+  background:#f4f6f9;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  background:#1e3c72;
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:white;
+}
+
+nav h2{
+  margin:0;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-weight:500;
+}
+
+/* ===== SECTIONS ===== */
+section{
+  max-width:900px;
+  margin:30px auto;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  margin-bottom:30px;
+}
+
+h3{
+  color:#1e3c72;
+}
+
+/* ===== FORM ===== */
+input, select{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.btn-add{
+  width:100%;
+  background:#4caf50;
+  color:white;
+}
+
+.btn-delete{
+  background:#f44336;
+  color:white;
+  padding:5px 10px;
+}
+
+.btn-delete:hover{
+  background:#d32f2f;
+}
+
+/* ===== TABLE ===== */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+}
+
+th, td{
+  border:1px solid #ccc;
+  padding:10px;
+  text-align:center;
+}
+
+th{
+  background:#e3e8f0;
+}
+
+#error{
+  color:red;
+  text-align:center;
+  margin-top:10px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <h2>📋 Attendance System</h2>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#booking">Booking</a>
+    <a href="#help">Help</a>
+  </div>
+</nav>
+
+<!-- ===== HOME ===== -->
+<section id="home">
+  <div class="card">
+    <h3>Welcome</h3>
+    <p>
+      Attendance Management System waa nidaam casri ah oo lagu diiwaangaliyo
+      xaadirinta ardayda si degdeg ah, sax ah, una fudud macallimiinta.
+    </p>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="card">
+    <h3>About the System</h3>
+    <p>
+      Nidaamkan wuxuu yareeyaa qaladaadka warqadaha, wuxuuna adeegsadaa
+      JavaScript (DOM & Events) si uu u hubiyo saxnaanta xogta.
+    </p>
+  </div>
+</section>
+
+<!-- ===== BOOKING / ATTENDANCE ===== -->
+<section id="booking">
+  <div class="card">
+    <h3>Attendance Booking</h3>
+
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="number" id="roll" placeholder="Roll Number">
+    <select id="status">
+      <option value="">Select Status</option>
+      <option value="Present">Present</option>
+      <option value="Absent">Absent</option>
+    </select>
+
+    <button class="btn-add" id="addBtn">Add Attendance</button>
+    <p id="error"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Roll</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="attendanceList"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== HELP ===== -->
+<section id="help">
+  <div class="card">
+    <h3>Help</h3>
+    <p>
+      • Buuxi dhammaan fields-ka<br>
+      • Roll number waa inuu noqdaa tiro sax ah<br>
+      • Status dooro (Present ama Absent)<br>
+      • Delete ku tirtir xog khaldan
+    </p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Attendance Management System
+</footer>
+
+<script>
+// DOM Elements
+const nameInput = document.getElementById("name");
+const rollInput = document.getElementById("roll");
+const statusInput = document.getElementById("status");
+const addBtn = document.getElementById("addBtn");
+const list = document.getElementById("attendanceList");
+const error = document.getElementById("error");
+
+// Event
+addBtn.addEventListener("click", addAttendance);
+
+// Functions
+function addAttendance(){
+  const name = nameInput.value.trim();
+  const roll = rollInput.value;
+  const status = statusInput.value;
+
+  // Validation
+  if(name === "" || roll === "" || status === ""){
+    error.innerHTML = "Fadlan buuxi dhammaan fields-ka!";
+    return;
+  }
+
+  if(roll <= 0){
+    error.innerHTML = "Roll number waa inuu noqdaa mid sax ah!";
+    return;
+  }
+
+  error.innerHTML = "";
+
+  // Create row
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td>${roll}</td>
+    <td>${name}</td>
+    <td style="color:${status === "Present" ? "green" : "red"}">${status}</td>
+    <td><button class="btn-delete">Delete</button></td>
+  `;
+
+  list.appendChild(tr);
+
+  // Delete event
+  tr.querySelector(".btn-delete").addEventListener("click", function(){
+    if(confirm("Delete this record?")){
+      tr.remove();
+    }
+  });
+
+  // Clear form
+  nameInput.value="";
+  rollInput.value="";
+  statusInput.value="";
+}
+
+
+
+</script>
+
+<script src="mon.js"></script>
+
+</body>
+</html>
